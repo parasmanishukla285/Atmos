@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e8f0eb" />
+    <meta name="description" content="Atmos. Weather, beautifully simple." />
+    <title>Atmos | Weather, Beautifully Simple</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body data-mode="light">
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Atmos home">
+          <span class="brand-mark"><i></i><i></i><i></i></span>
+          <span>atmo<span class="brand-accent">s</span></span>
+        </a>
+
+        <div class="topbar-actions">
+          <div class="search-wrap" id="searchWrap">
+            <form class="search-box" id="cityForm">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="6.8" />
+                <path d="m16 16 4.5 4.5" />
+              </svg>
+              <input
+                id="cityInput"
+                type="search"
+                placeholder="Search a city..."
+                autocomplete="off"
+              />
+              <button type="submit" id="searchBtn">Search</button>
+            </form>
+            <div class="search-suggestions" id="searchSuggestions"></div>
+          </div>
+
+          <button
+            class="icon-button theme-toggle"
+            id="themeToggle"
+            type="button"
+            title="Switch theme"
+            aria-label="Switch theme"
+          ></button>
+          <button
+            class="icon-button"
+            id="locateBtn"
+            title="Use my location"
+            aria-label="Use my location"
+          >
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3.5" />
+              <path d="M12 2v3m0 14v3M2 12h3m14 0h3" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR LITTLE WINDOW TO THE WORLD</p>
+            <h1>Weather, <span>beautifully simple.</span></h1>
+            <p class="welcome-copy">
+              A little clarity about the world outside.
+            </p>
+          </div>
+          <div class="date-block">
+            <span id="todayDate">LOCAL WEATHER</span>
+            <strong id="localClock">--:--</strong>
+            <div class="time-format-switch" id="timeFormatSwitch" aria-label="Time format">
+              <button type="button" data-time-format="12" class="active" aria-label="12-hour time">12h</button>
+              <button type="button" data-time-format="24" aria-label="24-hour time">24h</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="weather-card" id="weatherCard" aria-live="polite">
+          <div class="weather-card-top">
+            <div class="place-details">
+              <span class="eyebrow">CURRENT LOCATION</span>
+              <h2 id="cityName">Finding your location</h2>
+              <p id="cityRegion">Location access is used for your local forecast</p>
+            </div>
+            <div class="card-actions">
+              <span class="location-badge" id="locationBadge">CURRENT LOCATION</span>
+              <button class="place-action add-place" id="addCityBtn" type="button">+ Add place</button>
+              <button class="place-action remove-place" id="removeCityBtn" type="button" hidden>Remove</button>
+            </div>
+          </div>
+
+          <div class="weather-card-body">
+            <section class="temperature-panel">
+              <div class="temperature-heading">
+                <span class="eyebrow">RIGHT NOW</span>
+                <div class="unit-switch" id="unitSwitch">
+                  <button class="active" id="celsiusBtn" data-unit="c">
+                    °C
+                  </button>
+                  <button id="fahrenheitBtn" data-unit="f">°F</button>
+                </div>
+              </div>
+
+              <div class="temperature-reading">
+                <span id="currentTemp">--</span><sup id="currentUnit">°C</sup>
+              </div>
+              <h3 id="weatherCondition">Getting the forecast</h3>
+              <p class="feels-like">
+                Feels like <strong id="feelsLike">--°</strong>
+              </p>
+
+              <div class="high-low">
+                <span>H <strong id="highTemp">--°</strong></span>
+                <span class="high-low-divider"></span>
+                <span>L <strong id="lowTemp">--°</strong></span>
+              </div>
+
+              <div class="temperature-fact">
+                <span class="fact-mark"></span>
+                <p id="cityFact">Loading a little local detail...</p>
+              </div>
+            </section>
+
+            <section class="landscape-panel" id="landscapePanel">
+              <div class="landscape-meta">
+                <span id="biomeTag">PLAINS</span>
+                <span id="dayNightTag">DAYTIME</span>
+              </div>
+              <div class="landscape-scene" id="landscapeScene">
+                <div class="scene-loading" id="sceneLoading">
+                  Preparing your landscape...
+                </div>
+              </div>
+              <div class="landscape-caption">
+                <div>
+                  <h3 id="landscapeTitle">The world around you</h3>
+                  <p id="landscapeDescription">
+                    A view shaped by your surroundings.
+                  </p>
+                </div>
+                <div
+                  class="landscape-weather-icon"
+                  id="landscapeWeatherIcon"
+                ></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="city-switcher-wrap">
+            <div class="city-switcher" id="citySwitcher">
+              <button
+                class="switch-arrow"
+                id="prevCityBtn"
+                aria-label="Previous city"
+              >
+                <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></svg>
+              </button>
+              <div class="city-switcher-track" id="citySwitcherTrack">
+                <span class="switcher-empty">Your places will appear here</span>
+              </div>
+              <button
+                class="switch-arrow"
+                id="nextCityBtn"
+                aria-label="Next city"
+              >
+                <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></svg>
+              </button>
+            </div>
+            <div class="city-switcher-footer">
+              <span id="citySwitcherHint">Swipe to switch places</span>
+              <strong id="cityCount">1 / 5</strong>
+            </div>
+          </div>
+
+          <div class="weather-card-footer">
+            <span id="updatedTime">Updating weather...</span>
+            <button class="retry-weather" id="retryWeatherBtn" type="button">Retry</button>
+            <span id="weatherSourceNote">Weather data by Open-Meteo</span>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">THE DETAILS</p>
+              <h2>Weather at a glance</h2>
+            </div>
+            <span class="section-note">Live conditions</span>
+          </div>
+
+          <div class="metrics-grid">
+            <button
+              class="metric-card"
+              data-metric="temperature"
+              id="metricTemperature"
+            >
+              <span class="metric-top"
+                ><span>Temperature</span
+                ><span class="metric-symbol temp-symbol"></span
+              ></span>
+              <strong class="metric-value" id="metricTemperatureValue"
+                >--°</strong
+              >
+              <span class="metric-note" id="metricTemperatureNote"
+                >Today's temperature</span
+              >
+              <span class="metric-chart" id="temperatureMiniChart"></span>
+            </button>
+
+            <button
+              class="metric-card"
+              data-metric="humidity"
+              id="metricHumidity"
+            >
+              <span class="metric-top"
+                ><span>Humidity</span
+                ><span class="metric-symbol humidity-symbol"></span
+              ></span>
+              <strong class="metric-value" id="metricHumidityValue">--%</strong>
+              <span class="metric-note" id="metricHumidityNote"
+                >Relative humidity</span
+              >
+              <span class="metric-progress"><i id="humidityProgress"></i></span>
+            </button>
+
+            <button class="metric-card" data-metric="wind" id="metricWind">
+              <span class="metric-top"
+                ><span>Wind</span><span class="metric-symbol wind-symbol"></span
+              ></span>
+              <strong class="metric-value" id="metricWindValue"
+                >-- <small>km/h</small></strong
+              >
+              <span class="metric-note" id="metricWindNote">Wind speed</span>
+              <span class="metric-decoration wind-decoration"></span>
+            </button>
+
+            <button class="metric-card" data-metric="rain" id="metricRain">
+              <span class="metric-top"
+                ><span>Rainfall</span
+                ><span class="metric-symbol rain-symbol"></span
+              ></span>
+              <strong class="metric-value" id="metricRainValue"
+                >-- <small>mm</small></strong
+              >
+              <span class="metric-note" id="metricRainNote"
+                >Expected today</span
+              >
+              <span class="metric-decoration rain-decoration"></span>
+            </button>
+
+            <button class="metric-card" data-metric="uv" id="metricUV">
+              <span class="metric-top"
+                ><span>UV index</span
+                ><span class="metric-symbol uv-symbol"></span
+              ></span>
+              <strong class="metric-value" id="metricUVValue">--</strong>
+              <span class="metric-note" id="metricUVNote">UV exposure</span>
+              <span class="metric-decoration uv-decoration"></span>
+            </button>
+
+            <button
+              class="metric-card"
+              data-metric="pressure"
+              id="metricPressure"
+            >
+              <span class="metric-top"
+                ><span>Pressure</span
+                ><span class="metric-symbol pressure-symbol"></span
+              ></span>
+              <strong class="metric-value" id="metricPressureValue"
+                >-- <small>hPa</small></strong
+              >
+              <span class="metric-note" id="metricPressureNote"
+                >Surface pressure</span
+              >
+              <span class="metric-decoration pressure-decoration"></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="lower-grid">
+          <section class="panel aqi-panel">
+            <div class="section-heading compact-heading">
+              <div>
+                <p class="eyebrow">BREATHE EASY</p>
+                <h2>Air quality</h2>
+              </div>
+              <span class="panel-symbol aqi-symbol"></span>
+            </div>
+            <div class="aqi-main">
+              <div class="aqi-gauge" id="aqiGauge">
+                <div class="aqi-gauge-inner">
+                  <strong id="aqiValue">--</strong>
+                  <span>US AQI</span>
+                </div>
+              </div>
+              <div class="aqi-description">
+                <strong id="aqiStatus">Checking air...</strong>
+                <p id="aqiAdvice">Air quality information will appear here.</p>
+              </div>
+            </div>
+            <div class="pollutant-grid">
+              <div>
+                <span>PM2.5</span><strong id="pm25Value">--</strong
+                ><small>µg/m³</small>
+              </div>
+              <div>
+                <span>PM10</span><strong id="pm10Value">--</strong
+                ><small>µg/m³</small>
+              </div>
+              <div>
+                <span>Ozone</span><strong id="ozoneValue">--</strong
+                ><small>µg/m³</small>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel sun-panel">
+            <div class="section-heading compact-heading">
+              <div>
+                <p class="eyebrow">DAYLIGHT</p>
+                <h2>Sunrise & sunset</h2>
+              </div>
+              <span class="panel-symbol sun-symbol"></span>
+            </div>
+            <div class="sun-arc">
+              <svg viewBox="0 0 360 115" role="img" aria-label="Daylight arc">
+                <path class="sun-arc-track" d="M22 100 C85 -4 275 -4 338 100" />
+                <path
+                  class="sun-arc-progress"
+                  id="sunArcProgress"
+                  d="M22 100 C85 -4 275 -4 338 100"
+                />
+                <circle
+                  class="sun-arc-dot"
+                  id="sunArcDot"
+                  cx="180"
+                  cy="9"
+                  r="7"
+                />
+              </svg>
+            </div>
+            <div class="sun-times">
+              <div>
+                <span>Sunrise</span><strong id="sunriseTime">--:--</strong
+                ><small id="sunriseNote">Start of daylight</small>
+              </div>
+              <div class="sunset-time">
+                <span>Sunset</span><strong id="sunsetTime">--:--</strong
+                ><small id="sunsetNote">End of daylight</small>
+              </div>
+            </div>
+            <div class="daylight-total">
+              <span>Daylight duration</span
+              ><strong id="daylightDuration">--</strong>
+            </div>
+          </section>
+        </section>
+
+        <section class="section-block forecast-section">
+          <div class="section-heading forecast-heading">
+            <div>
+              <p class="eyebrow">PLAN YOUR DAYS</p>
+              <h2>Forecast</h2>
+              <p class="section-note" id="forecastSubtitle">
+                A closer look at what's ahead.
+              </p>
+            </div>
+            <div class="forecast-tabs" id="forecastTabs">
+              <button class="active" data-forecast="7">7 days</button>
+              <button data-forecast="14">14 days</button>
+            </div>
+          </div>
+
+          <div class="forecast-subheading">
+            <h3>Next 24 hours</h3>
+            <span>Swipe to explore</span>
+          </div>
+          <div class="hourly-forecast" id="hourlyForecast">
+            <div class="forecast-loading">Loading hourly forecast...</div>
+          </div>
+
+          <div class="forecast-subheading daily-subheading">
+            <h3>Daily outlook</h3>
+            <span id="forecastUnitLabel">°C</span>
+          </div>
+          <div class="daily-forecast" id="dailyForecast">
+            <div class="forecast-loading">Loading daily forecast...</div>
+          </div>
+        </section>
+
+        <section class="insights-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">A FEW USEFUL NOTES</p>
+              <h2>Today's outlook</h2>
+            </div>
+          </div>
+          <div class="insights-grid" id="insightsGrid">
+            <article class="insight-card">
+              <span class="insight-mark"></span>
+              <p>WEATHER</p>
+              <h3>Reading the sky</h3>
+              <span>Checking current conditions...</span>
+            </article>
+            <article class="insight-card">
+              <span class="insight-mark"></span>
+              <p>OUTDOORS</p>
+              <h3>Outdoor comfort</h3>
+              <span>Preparing your local outlook...</span>
+            </article>
+            <article class="insight-card">
+              <span class="insight-mark"></span>
+              <p>YOUR SURROUNDINGS</p>
+              <h3>Local landscape</h3>
+              <span>Finding the character of this place...</span>
+            </article>
+            <article class="insight-card">
+              <span class="insight-mark"></span>
+              <p>AIR</p>
+              <h3>Air conditions</h3>
+              <span>Checking air quality...</span>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <a class="footer-brand" href="#">atmos<span>.</span></a>
+        <p>Weather data powered by Open-Meteo</p>
+        <p>Made for a calmer forecast.</p>
+      </footer>
+    </div>
+
+    <div class="toast" id="toastMessage" role="status"></div>
+
+    <div class="loading-overlay" id="appLoading">
+      <div class="loading-mark"><i></i><i></i><i></i></div>
+      <strong>Reading the atmosphere</strong>
+      <span id="loadingMessage">Getting your local forecast...</span>
+    </div>
+
+    <div class="modal-backdrop" id="metricModal" aria-hidden="true">
+      <section
+        class="metric-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow" id="modalEyebrow">WEATHER DETAILS</p>
+            <h2 id="modalTitle">Temperature</h2>
+            <p id="modalDescription">How this changes through the day.</p>
+          </div>
+          <button
+            class="icon-button"
+            id="closeMetricModal"
+            aria-label="Close graph"
+          >
+            <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <div class="modal-current">
+          <span id="modalCurrentLabel">Current</span
+          ><strong id="modalCurrentValue">--</strong
+          ><small id="modalCurrentNote">Live reading</small>
+        </div>
+        <div class="graph-period-tabs" id="graphPeriodTabs">
+          <button class="active" data-period="24">24 hours</button>
+          <button data-period="7">7 days</button>
+        </div>
+        <div class="metric-graph" id="metricGraph">
+          <div class="graph-y-labels" id="graphYLabels"></div>
+          <svg
+            viewBox="0 0 600 230"
+            preserveAspectRatio="none"
+            role="img"
+            aria-label="Weather metric graph"
+          >
+            <g id="graphGrid"></g>
+            <path id="graphArea"></path>
+            <path id="graphLine"></path>
+            <g id="graphPoints"></g>
+          </svg>
+          <div class="graph-x-labels" id="graphXLabels"></div>
+        </div>
+        <p class="graph-summary" id="graphSummary"></p>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
